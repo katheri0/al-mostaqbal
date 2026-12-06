@@ -1,0 +1,57 @@
+/* Tables for prices, sell points, and connection stats */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+thead th {
+  background-color: var(--bg-subtle);
+  color: var(--brand-ink);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 11px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+tbody td {
+  padding: 11px 10px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#status table tbody td:first-child {
+  text-align: right;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+#status table tbody td:last-child {
+  text-align: left;
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+#profiles tr:nth-child(even) td {
+  background-color: var(--bg-subtle);
+}
+
+.sell-point td {
+  padding: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

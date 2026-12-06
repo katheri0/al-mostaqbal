@@ -1,0 +1,569 @@
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  direction: rtl;
+  font-family: 'Almarai', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Main layout shell */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100dvh - 68px);
+  width: 100%;
+  padding: 16px 16px 8px;
+}
+
+.portal-shell {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Header & logo */
+.portal-header {
+  position: relative;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--brand-accent);
+  color: var(--brand-accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.4);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+.logobk {
+  position: relative;
+  width: 100%;
+  min-height: 104px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 190px;
+  max-height: 120px;
+  object-fit: contain;
+}
+
+.screen-content {
+  position: relative;
+  z-index: 1;
+  color: var(--text-primary);
+}
+
+/* Notice banner */
+.mark {
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  text-align: center;
+  font-weight: 500;
+}
+
+.marquee {
+  margin: 0;
+  display: block;
+}
+
+/* Views inside card */
+#login,
+.app,
+.page-body {
+  padding: 18px 20px;
+}
+
+#login.inactive {
+  display: none;
+}
+
+.app {
+  display: none;
+}
+
+.app.active {
+  display: block;
+}
+
+/* Shared typography & headings */
+.title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.service-support {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.contact-text {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.contact {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Shared inputs & selects */
+select {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Shared switch toggle */
+.togswith {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.switch > span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-weight: 700;
+  font-size: 0.7rem;
+  width: 50%;
+  text-align: center;
+}
+
+/* HTML places "لا" inside .on and "نعم" inside .off */
+.switch > span.on {
+  right: 0;
+  padding-right: 4px;
+  color: var(--text-primary);
+}
+
+.switch > span.off {
+  left: 0;
+  padding-left: 4px;
+  color: transparent;
+}
+
+input.check-toggle-round-flat:checked ~ .on {
+  color: transparent;
+}
+
+input.check-toggle-round-flat:checked ~ .off {
+  color: #ffffff;
+}
+
+.check-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.check-toggle + label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+input.check-toggle-round-flat + label {
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--border-strong);
+  transition: background-color 0.2s ease;
+}
+
+input.check-toggle-round-flat:checked + label {
+  background-color: var(--brand-primary);
+}
+
+[data-theme="dark"] input.check-toggle-round-flat:checked + label {
+  box-shadow: inset 0 0 0 1px rgba(255, 195, 0, 0.55);
+}
+
+input.check-toggle-round-flat:focus-visible + label {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+input.check-toggle-round-flat + label::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+input.check-toggle-round-flat:checked + label::after {
+  transform: translateX(26px);
+}
+
+/* Shared buttons */
+button {
+  font-family: inherit;
+}
+
+.login-submit,
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.login-submit:focus-visible,
+.btn:focus-visible,
+.back:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.app-submit.processing,
+.login-submit.processing {
+  opacity: 0.85;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.app-submit::after,
+.login-submit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-submit.processing::after,
+.login-submit.processing::after {
+  opacity: 1;
+  animation: rotate 0.7s linear infinite;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--brand-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.back:hover {
+  background-color: var(--brand-primary-soft);
+  border-color: var(--brand-ink);
+}
+
+/* Error & confirmation modal backdrop */
+.error-container {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  padding: 20px 16px;
+  overflow-y: auto;
+  background-color: rgba(12, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.error-container.active {
+  display: block;
+}
+
+.error-container .error {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 16px 40px rgba(12, 0, 0, 0.18);
+  text-align: center;
+}
+
+.error-container .error .fade-in {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* Block notice card (used in #block and pages/error.html) */
+.block-notice {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  margin-bottom: 14px;
+}
+
+.block-notice .contact-text {
+  color: var(--danger);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.app-user {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Ad slider wrapper: collapse when empty */
+.ad-slider-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto 14px;
+  position: relative;
+}
+
+.ad-slider-wrap:has(#contents2:empty) {
+  display: none;
+}
+
+.swiper-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--brand-primary);
+}
+
+/* Page switcher links for standalone pages */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.page-nav a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.page-nav a:hover {
+  color: var(--brand-ink);
+  background-color: var(--brand-primary-soft);
+}
+
+/* Developer credit footer */
+body > a,
+.developer-footer {
+  display: block;
+  max-width: 440px;
+  margin: 8px auto 20px;
+  padding: 0 16px;
+  text-decoration: none;
+}
+
+body > a div,
+.developer-footer div {
+  color: var(--text-muted) !important;
+  font-size: 0.75rem !important;
+  line-height: 1.7;
+  text-align: center !important;
+  transition: color 0.15s ease;
+}
+
+body > a:hover div,
+.developer-footer:hover div {
+  color: var(--brand-ink) !important;
+}
+
+/* Responsive adjustments */
+@media (min-width: 640px) {
+  .container {
+    padding: 20px 24px 10px;
+  }
+
+  #login,
+  .app,
+  .page-body {
+    padding: 20px 24px;
+  }
+
+  .logobk {
+    min-height: 116px;
+    padding: 8px 24px;
+  }
+
+  .portal-logo {
+    max-width: 220px;
+    max-height: 136px;
+  }
+}

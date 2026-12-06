@@ -1,0 +1,154 @@
+:root {
+  /* Original brand identity colors */
+  --brand-primary: #003566;
+  --brand-primary-hover: #012a52;
+  --brand-primary-soft: rgba(0, 53, 102, 0.08);
+  --brand-ink: #003566;
+  --brand-accent: #ffc300;
+  --brand-accent-soft: rgba(255, 195, 0, 0.16);
+  --brand-dark: #0c0000;
+
+  /* Neutrals */
+  --bg-page: #f4f4f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fc;
+  --border-subtle: #e2e6ee;
+  --border-strong: #cbd3e1;
+  --text-primary: #0c0000;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --focus-ring: rgba(0, 53, 102, 0.16);
+  --overlay-mask: rgba(255, 255, 255, 0.72);
+  --card-shadow: 0 4px 20px rgba(0, 53, 102, 0.06);
+  --popup-btn-text: #0c0000;
+  --popup-btn-hover-text: #0c0000;
+
+  /* Functional semantic colors (derived from existing success/danger tokens) */
+  --success: #1b8a0f;
+  --success-soft: #eef9ec;
+  --success-border: #b7e4b0;
+  --danger: #d92d20;
+  --danger-soft: #fef2f2;
+  --danger-hover: #fde8e8;
+  --danger-border: #f5c2c0;
+}
+
+[data-theme="dark"] {
+  --brand-primary-hover: #004482;
+  --brand-primary-soft: rgba(255, 195, 0, 0.12);
+  --brand-ink: #ffc300;
+  --brand-accent-soft: rgba(255, 195, 0, 0.14);
+
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1b2436;
+  --border-subtle: #263248;
+  --border-strong: #364663;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --focus-ring: rgba(255, 195, 0, 0.28);
+  --overlay-mask: rgba(11, 17, 32, 0.75);
+  --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --popup-btn-text: #ffc300;
+  --popup-btn-hover-text: #0c0000;
+
+  --success: #5cd64b;
+  --success-soft: rgba(42, 177, 15, 0.14);
+  --success-border: rgba(42, 177, 15, 0.38);
+  --danger: #ff6b6b;
+  --danger-soft: rgba(229, 25, 25, 0.14);
+  --danger-hover: rgba(229, 25, 25, 0.24);
+  --danger-border: rgba(229, 25, 25, 0.4);
+}
+
+.bd {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.sc {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+.logobk {
+  background-color: var(--brand-primary);
+  border-bottom: 3px solid var(--brand-accent);
+  color: #ffffff;
+}
+
+.mark {
+  background-color: var(--bg-subtle);
+  color: var(--brand-ink);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.selct {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.login-input {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.login-input::placeholder {
+  color: var(--text-muted);
+}
+
+.login-input:focus {
+  border-color: var(--brand-ink);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.btn,
+.login-submit {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border: 1px solid var(--brand-primary);
+}
+
+[data-theme="dark"] .btn,
+[data-theme="dark"] .login-submit {
+  border-color: rgba(255, 195, 0, 0.35);
+}
+
+.btn:hover,
+.login-submit:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+[data-theme="dark"] .btn:hover,
+[data-theme="dark"] .login-submit:hover {
+  border-color: rgba(255, 195, 0, 0.55);
+}
+
+.txt-color {
+  color: var(--brand-ink);
+}
+
+.n-p {
+  color: var(--brand-accent);
+}
+
+.pspeed {
+  color: var(--text-secondary);
+}
+
+.title {
+  color: var(--brand-ink);
+}
+
+#error {
+  color: var(--text-primary);
+}
+
+.date-field {
+  color: var(--brand-ink);
+}

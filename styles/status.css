@@ -1,0 +1,228 @@
+/* Connected status view */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background-color: var(--success-soft);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.status-badge.status-badge-muted {
+  background-color: var(--bg-subtle);
+  color: var(--brand-ink);
+  border-color: var(--border-strong);
+}
+
+.status-header {
+  text-align: center;
+}
+
+.status-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.data {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.data > span:first-child {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.data-label-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.sd {
+  min-width: 118px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--brand-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sd:focus {
+  outline: none;
+  border-color: var(--brand-ink);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.popup2 {
+  width: 100%;
+}
+
+.popup-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: var(--brand-accent-soft);
+  border: 1px solid var(--brand-accent);
+  color: var(--popup-btn-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.popup-button:hover {
+  background-color: var(--brand-accent);
+  color: var(--popup-btn-hover-text);
+}
+
+.popup-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.btn-disconnect {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.btn-disconnect:hover {
+  background-color: var(--danger-hover);
+  border-color: var(--danger);
+}
+
+.extra-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.extra-actions button[style*="visibility: hidden"],
+.app-store[style*="visibility: hidden"] {
+  display: none;
+}
+
+.extra-submit,
+.app-store {
+  width: 100%;
+}
+
+/* WhatsApp & Facebook confirmation dialog */
+.whatschek {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  padding: 20px 16px;
+  overflow-y: auto;
+  background-color: rgba(12, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.whatschek > div {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 16px 40px rgba(12, 0, 0, 0.18);
+  text-align: center;
+}
+
+.whatschek-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.whatschek-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.data button {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.data button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+#wenable {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+#wenable:hover {
+  opacity: 0.92;
+}
+
+#wback {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+#wback:hover {
+  background-color: var(--border-subtle);
+}
+
+@media (max-width: 360px) {
+  .data {
+    flex-wrap: wrap;
+  }
+
+  .sd {
+    width: 100%;
+  }
+}
