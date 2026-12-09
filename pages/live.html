@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title data-network-name="">البث المباشر - شبكة{{network-name}} اللاسلكية</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffc300">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/status.css">
+  <link rel="stylesheet" href="../styles/live.css">
+  <link rel="stylesheet" href="../styles/theme.css">
+  <script src="../logic/theme.js"></script>
+  <script src="../logic/init.js"></script>
+  <script src="../logic/config.js"></script>
+</head>
+
+<body translate="no" class="bd">
+  <main class="container">
+    <div class="portal-shell">
+      <section class="screen sc" aria-label="البث المباشر">
+        <header class="portal-header">
+          <div class="logobk">
+            <img src="../assets/images/logo.png" alt="شعار شبكة المستقبل نت اللاسلكية" class="portal-logo">
+          </div>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الداكن" aria-pressed="false" title="تبديل الوضع الداكن">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </header>
+
+        <div class="screen-content">
+          <div class="mark">
+            <p class="marquee">
+              { قل للمؤمنين يغضوا من أبصارهم ويحفظوا فروجهم ذلك أزكى لهم إن الله خبير بما يصنعون }(النور:30)
+            </p>
+          </div>
+
+          <div class="page-body" id="live">
+            <div class="status-header">
+              <span class="status-badge status-badge-muted" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                  <polyline points="17 2 12 7 7 2"></polyline>
+                </svg>
+              </span>
+              <p class="title">البث المباشر</p>
+            </div>
+
+            <p class="contact-text live-subtitle">اختر القناة لمشاهدة البث المباشر</p>
+
+            <div class="live-channels">
+              <a href="https://ch1.zerolagvpn.com/livestream.html" id="ch1" class="live-channel">
+                <span class="live-channel-info">
+                  <span class="live-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                      <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                  </span>
+                  <span>الأولى</span>
+                </span>
+                <span class="live-channel-action" aria-hidden="true">
+                  <span>مشاهدة</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://ch2.zerolagvpn.com/livestream.html" id="ch2" class="live-channel">
+                <span class="live-channel-info">
+                  <span class="live-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                      <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                  </span>
+                  <span>الثانيه</span>
+                </span>
+                <span class="live-channel-action" aria-hidden="true">
+                  <span>مشاهدة</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://ch3.zerolagvpn.com/livestream.html" id="ch3" class="live-channel">
+                <span class="live-channel-info">
+                  <span class="live-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                      <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                  </span>
+                  <span>الثالثه</span>
+                </span>
+                <span class="live-channel-action" aria-hidden="true">
+                  <span>مشاهدة</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://ch4.zerolagvpn.com/livestream.html" id="ch4" class="live-channel">
+                <span class="live-channel-info">
+                  <span class="live-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                      <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                  </span>
+                  <span>الرابعه</span>
+                </span>
+                <span class="live-channel-action" aria-hidden="true">
+                  <span>مشاهدة</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://ch5.zerolagvpn.com/livestream.html" id="ch5" class="live-channel">
+                <span class="live-channel-info">
+                  <span class="live-channel-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                      <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                  </span>
+                  <span>الخامسه</span>
+                </span>
+                <span class="live-channel-action" aria-hidden="true">
+                  <span>مشاهدة</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <a href="status.html" class="back">رجوع</a>
+
+            <nav class="page-nav" aria-label="تنقل الصفحات">
+              <a href="../index.html">الرئيسية</a>
+              <a href="status.html">الحالة</a>
+              <a href="prices.html">أسعارالكروت</a>
+              <a href="sell-points.html">نقاط البيع</a>
+            </nav>
+
+            <h4 class="service-support" data-service-number="">
+              خدمة العملاء : 782782322-784446268
+            </h4>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../logic/auth.js"></script>
+</body>
+</html>
